@@ -3,30 +3,30 @@ const router = express.Router();
 
 let products = require("../data/products");
 
-// Вспомогательная функция: привести id к числу и найти товар
+
 function findById(id) {
   const num = Number(id);
   if (Number.isNaN(num)) return null;
   return products.find((p) => p.id === num) || null;
 }
 
-// GET /api/products — список товаров
+
 router.get("/", (req, res) => {
   res.json(products);
 });
 
-// GET /api/products/:id — один товар
+
 router.get("/:id", (req, res) => {
   const product = findById(req.params.id);
   if (!product) return res.status(404).json({ error: "Product not found" });
   res.json(product);
 });
 
-// POST /api/products — добавить товар
+
 router.post("/", (req, res) => {
   const { title, price } = req.body;
 
-  // Минимальная валидация 
+
   if (typeof title !== "string" || title.trim() === "") {
     return res.status(400).json({ error: "title is required (string)" });
   }
@@ -42,7 +42,7 @@ router.post("/", (req, res) => {
   res.status(201).json(newProduct);
 });
 
-// PATCH /api/products/:id — частичное обновление
+
 router.patch("/:id", (req, res) => {
   const product = findById(req.params.id);
   if (!product) return res.status(404).json({ error: "Product not found" });
@@ -67,7 +67,7 @@ router.patch("/:id", (req, res) => {
   res.json(product);
 });
 
-// DELETE /api/products/:id — удалить товар
+
 router.delete("/:id", (req, res) => {
   const before = products.length;
   const id = Number(req.params.id);
@@ -79,10 +79,6 @@ router.delete("/:id", (req, res) => {
     return res.status(404).json({ error: "Product not found" });
   }
 
-  // Вариант 1: вернуть 204 No Content (часто делают так)
-  // return res.status(204).send();
-
-  // Вариант 2: вернуть "ok" 
   res.json({ ok: true });
 });
 
