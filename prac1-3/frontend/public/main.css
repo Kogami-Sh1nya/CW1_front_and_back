@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #111;
+  color: #f5f5f5;
+}
+
+.page {
+  max-width: 980px;
+  margin: 40px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 22px;
+}
+.page__title {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  letter-spacing: -0.5px;
+}
+
+.product-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 14px;
+  background: #1b1b1b;
+  border-radius: 14px;
+  padding: 18px;
+  transition: 0.2s ease;
+  border: 1px solid transparent;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.4);
+  border-color: rgba(52, 152, 219, 0.6);
+}
+.product-card--accent {
+  border: 2px solid #3498db;
+}
+.product-card--accent:hover {
+  border-color: rgb(95.3179916318, 173.9790794979, 226.6820083682);
+}
+.product-card__image {
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0a;
+  width: 100%;
+  height: 160px;
+}
+.product-card__image img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.3s;
+}
+.product-card__image:hover img {
+  transform: scale(1.02);
+}
+.product-card__content {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.product-card__title {
+  margin: 0;
+  font-size: 22px;
+}
+.product-card__desc {
+  margin: 0;
+  opacity: 0.85;
+  line-height: 1.4;
+}
+.product-card__footer {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.product-card__price {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #3498db;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1;
+  transition: 0.2s ease;
+}
+.btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.btn--secondary {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #ff6b6b;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1;
+  transition: 0.2s ease;
+}
+.btn--secondary:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+/*# sourceMappingURL=main.css.map */

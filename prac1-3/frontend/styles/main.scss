@@ -1,0 +1,146 @@
+
+$color-primary: #3498db;
+$color-secondary: #ff6b6b;
+$color-bg: #111;
+$color-surface: #1b1b1b;
+$color-text: #f5f5f5;
+$radius: 14px;
+$gap: 14px;
+$transition: 0.2s ease;
+
+
+@mixin button($bg) {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: $bg;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1;
+  transition: $transition;
+
+  &:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+}
+
+
+@mixin card-hover-effect {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.4);
+  border-color: rgba($color-primary, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: $color-bg;
+  color: $color-text;
+}
+
+.page {
+  max-width: 980px;
+  margin: 40px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 22px;
+
+  &__title {
+    margin: 0 0 8px 0;
+    font-size: 28px;
+    letter-spacing: -0.5px;
+  }
+}
+
+.product-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: $gap;
+  background: $color-surface;
+  border-radius: $radius;
+  padding: 18px;
+  transition: $transition;
+  border: 1px solid transparent;
+
+  // Используем миксин при наведении
+  &:hover {
+    @include card-hover-effect;
+  }
+
+  &--accent {
+    border: 2px solid $color-primary;
+    &:hover {
+      border-color: lighten($color-primary, 10%);
+    }
+  }
+
+  &__image {
+    border-radius: $radius;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0a0a; 
+    width: 100%;
+    height: 160px;
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain; 
+      transition: transform 0.3s;
+    }
+
+    &:hover img {
+      transform: scale(1.02);
+    }
+  }
+
+  &__content {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  &__desc {
+    margin: 0;
+    opacity: 0.85;
+    line-height: 1.4;
+  }
+
+  &__footer {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__price {
+    font-size: 20px;
+    font-weight: 700;
+    
+  }
+}
+
+.btn {
+  @include button($color-primary);
+
+  &--secondary {
+    @include button($color-secondary);
+  }
+}
